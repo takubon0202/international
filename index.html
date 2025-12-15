@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>スポーツ国際大会への関心（「非常に関心がある」割合の差）レポート</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js（グラフ描画） -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>スポーツ国際大会への関心<br><span class="sub">「非常に関心がある」割合の差（平成21年9月 vs 平成25年1月）</span></h1>
+      <p class="lead">
+        文部科学省「体力・スポーツに関する世論調査」より、単純無作為抽出（SRS）とみなし、
+        <strong>2標本の母比率差</strong>を正規近似で推定・検定した。
+      </p>
+      <div class="badges">
+        <span class="badge">比較：平成25年1月 − 平成21年9月</span>
+        <span class="badge">推定：比率差の点推定・分散・95%信頼区間</span>
+        <span class="badge">結論：差の有無（5%水準）</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards" aria-label="結論サマリー">
+      <div class="card">
+        <div class="kicker">比率差（点推定）</div>
+        <div class="big" id="diff_pp">—</div>
+        <div class="hint">= 平成25年1月 − 平成21年9月（ポイント）</div>
+      </div>
+      <div class="card">
+        <div class="kicker">95%信頼区間</div>
+        <div class="big" id="ci_pp">—</div>
+        <div class="hint">0 を含まないかで差の有無を判断</div>
+      </div>
+      <div class="card">
+        <div class="kicker">結論（5%水準）</div>
+        <div class="big" id="conclusion">—</div>
+        <div class="hint" id="conclusion_hint">—</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>1. データ（入力）</h2>
+      <p class="note">
+        ※提示された割合（48.3%, 41.6%）は小数点以下の四捨五入が含まれるため、結果は近似（端数誤差あり）。
+      </p>
+
+      <div class="grid2">
+        <div>
+          <h3>平成25年1月（n=1897）</h3>
+          <table class="table">
+            <tbody>
+              <tr><th>「非常に関心がある」割合</th><td><span id="p1_pct">—</span></td></tr>
+              <tr><th>回答数（近似）</th><td><span id="x1">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>平成21年9月（n=1925）</h3>
+          <table class="table">
+            <tbody>
+              <tr><th>「非常に関心がある」割合</th><td><span id="p2_pct">—</span></td></tr>
+              <tr><th>回答数（近似）</th><td><span id="x2">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <details class="details">
+        <summary>（任意）値を変更して再計算する</summary>
+        <div class="form">
+          <div class="row">
+            <label>平成25年1月 n1 <input id="n1" type="number" min="1" step="1" value="1897"></label>
+            <label>平成25年1月 p1 <input id="p1" type="number" min="0" max="1" step="0.001" value="0.483"></label>
+          </div>
+          <div class="row">
+            <label>平成21年9月 n2 <input id="n2" type="number" min="1" step="1" value="1925"></label>
+            <label>平成21年9月 p2 <input id="p2" type="number" min="0" max="1" step="0.001" value="0.416"></label>
+          </div>
+          <button id="recalc" type="button">再計算</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="section">
+      <h2>2. 図表</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h3>（図1）「非常に関心がある」割合の比較</h3>
+          <div class="chartBox"><canvas id="barChart"></canvas></div>
+        </div>
+        <div class="panel">
+          <h3>（図2）比率差の95%信頼区間（ポイント）</h3>
+          <div class="chartBox"><canvas id="ciCanvas"></canvas></div>
+          <p class="note">線分＝信頼区間、点＝点推定（平成25 − 平成21）。</p>
+        </div>
+      </div>
+
+      <h3>（表1）計算結果まとめ</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>項目</th>
+            <th>式（概要）</th>
+            <th>結果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>(1) 正規近似の妥当性</td>
+            <td class="mono">n·p と n·(1−p) が十分大きい</td>
+            <td id="normal_ok">—</td>
+          </tr>
+          <tr>
+            <td>(2) 母比率差の平均（期待値）</td>
+            <td class="mono">E(p̂1−p̂2)=p1−p2（未知）／点推定: p̂1−p̂2</td>
+            <td id="mean_est">—</td>
+          </tr>
+          <tr>
+            <td>(3) 分散（推定）</td>
+            <td class="mono">p̂1(1−p̂1)/n1 + p̂2(1−p̂2)/n2</td>
+            <td id="var_est">—</td>
+          </tr>
+          <tr>
+            <td>(4) 95%信頼区間</td>
+            <td class="mono">(p̂1−p̂2) ± 1.96·SE</td>
+            <td id="ci_est">—</td>
+          </tr>
+          <tr>
+            <td>(5) 差があるか？（5%水準）</td>
+            <td class="mono">信頼区間が 0 を含まない ⇔ |z|&gt;1.96</td>
+            <td id="sig_test">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>3. 模範解答（文章）</h2>
+      <ol class="answers">
+        <li>
+          <strong>(1) 正規分布として良いか？</strong><br>
+          <span id="ans1">—</span>
+        </li>
+        <li>
+          <strong>(2) 母比率の差の平均は？</strong><br>
+          <span id="ans2">—</span>
+        </li>
+        <li>
+          <strong>(3) 母比率の差の分散は？</strong><br>
+          <span id="ans3">—</span>
+        </li>
+        <li>
+          <strong>(4) 95%信頼区間は？</strong><br>
+          <span id="ans4">—</span>
+        </li>
+        <li>
+          <strong>(5) 差があると言ってよいか？</strong><br>
+          <span id="ans5">—</span>
+        </li>
+      </ol>
+    </section>
+
+    <footer class="footer">
+      <p class="note">
+        計算方法：独立2標本の比率差（Wald型信頼区間）。学部レベルの統計の標準的手順に基づく。
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

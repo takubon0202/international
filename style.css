@@ -1,0 +1,295 @@
+/* =========
+   Minimal report styling (Japanese)
+   ========= */
+:root{
+  --bg: #0b0f19;
+  --panel: #121a2a;
+  --panel2:#0f1626;
+  --text: #e6e8ee;
+  --muted:#aab2c5;
+  --border:#23314f;
+  --accent:#7aa2ff;
+  --good:#7dffb0;
+  --warn:#ffd27a;
+  --bad:#ff7a7a;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+  background: radial-gradient(1200px 600px at 20% 0%, #152042 0%, var(--bg) 60%);
+  color: var(--text);
+}
+
+.container{
+  width:min(1060px, calc(100% - 32px));
+  margin:0 auto;
+}
+
+.hero{
+  padding: 42px 0 28px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(122,162,255,0.08), rgba(0,0,0,0));
+}
+
+h1{
+  margin:0 0 12px;
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: 0.2px;
+}
+.sub{
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.62em;
+}
+
+.lead{
+  margin:0 0 14px;
+  color: var(--muted);
+  line-height:1.7;
+}
+
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.badge{
+  border:1px solid var(--border);
+  background: rgba(18,26,42,0.7);
+  padding:6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section{ padding: 16px 0; }
+.section h2{ margin: 0 0 10px; font-size: 20px; }
+.section h3{ margin: 12px 0 8px; font-size: 16px; color: #dbe2ff; }
+
+.cards{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 18px 0 6px;
+}
+@media (max-width: 860px){
+  .cards{ grid-template-columns: 1fr; }
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(18,26,42,0.9), rgba(15,22,38,0.9));
+  border:1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.kicker{
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.big{
+  font-size: 24px;
+font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.hint{
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 860px){
+  .grid2{ grid-template-columns: 1fr; }
+}
+
+.panel{
+  background: rgba(18,26,42,0.7);
+  border:1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px;
+}
+
+.table{
+  width:100%;
+  border-collapse: collapse;
+  border:1px solid var(--border);
+  overflow:hidden;
+  border-radius: 14px;
+  background: rgba(18,26,42,0.55);
+}
+.table th,.table td{
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-size: 14px;
+}
+.table th{
+  width: 42%;
+  color: #dbe2ff;
+  text-align:left;
+  background: rgba(15,22,38,0.55);
+}
+.table thead th{
+  width:auto;
+  font-size: 13px;
+  color: var(--muted);
+  background: rgba(15,22,38,0.75);
+}
+.table tbody tr:last-child th,
+.table tbody tr:last-child td{ border-bottom:none; }
+
+.note{
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 6px 0 10px;
+}
+
+.details{
+  border:1px solid var(--border);
+  background: rgba(18,26,42,0.45);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+.details summary{
+  cursor:pointer;
+  color:#dbe2ff;
+  font-weight: 700;
+}
+.form{ padding-top: 10px; }
+.form .row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom: 10px;
+}
+label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+input{
+  width: 140px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(11,15,25,0.8);
+  color: var(--text);
+  outline: none;
+}
+button{
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(122,162,255,0.14);
+  color: #dbe2ff;
+  font-weight: 700;
+  cursor:pointer;
+}
+button:hover{ background: rgba(122,162,255,0.2); }
+
+.mono{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Noto Sans Mono CJK JP", monospace;
+  font-size: 12.5px;
+  color: #dbe2ff;
+}
+
+.answers{
+  line-height: 1.8;
+}
+.answers li{
+  padding: 10px 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(18,26,42,0.45);
+  margin: 10px 0;
+}
+
+.footer{
+  padding: 10px 0 30px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+
+/* =========
+   Compact + less vertical scrolling on small screens
+   ========= */
+
+/* Make summary cards swipeable horizontally on narrow screens (instead of stacking) */
+@media (max-width: 860px){
+  .cards{
+    display:flex;
+    overflow-x:auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+  }
+  .card{
+    min-width: 260px;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+/* Make two-column sections swipeable horizontally on narrow screens (instead of stacking) */
+@media (max-width: 860px){
+  .grid2{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    align-items: flex-start;
+  }
+  .grid2 > *{
+    min-width: 340px;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+/* Answers: 2-column on desktop to reduce vertical length */
+.answers{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-left: 0;
+  list-style-position: inside;
+}
+.answers li{
+  margin: 0;
+}
+@media (max-width: 860px){
+  .answers{ grid-template-columns: 1fr; }
+}
+
+/* Slightly tighter table rows */
+.table th,.table td{
+  padding: 8px 9px;
+}
+
+/* Fixed-height chart container to avoid runaway canvas sizing */
+.chartBox{
+  height: 220px;
+}
+.chartBox canvas{
+  display:block;
+  width:100% !important;
+  height:100% !important;
+}
+@media (max-width: 860px){
+  .chartBox{ height: 200px; }
+}
